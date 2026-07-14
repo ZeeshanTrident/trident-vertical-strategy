@@ -1,0 +1,1135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A decision brief comparing Agentic Pentesting and Cloud Security—and the case for choosing the wedge, not just the largest market.">
+  <meta name="theme-color" content="#0a2638">
+  <link rel="canonical" href="https://zeeshantrident.github.io/trident-vertical-strategy/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Trident Vertical Strategy">
+  <meta property="og:description" content="Agentic Pentesting vs Cloud Security: choose the wedge, not just the largest market.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zeeshantrident.github.io/trident-vertical-strategy/">
+  <meta property="og:image" content="https://zeeshantrident.github.io/trident-vertical-strategy/og.png">
+  <meta property="og:image:alt" content="Trident Vertical Strategy — Agentic Pentesting vs Cloud Security">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Trident Vertical Strategy">
+  <meta name="twitter:description" content="Agentic Pentesting vs Cloud Security: choose the wedge, not just the largest market.">
+  <meta name="twitter:image" content="https://zeeshantrident.github.io/trident-vertical-strategy/og.png">
+  <title>Trident Vertical Strategy — Agentic Pentesting vs Cloud Security</title>
+  <style>
+    :root {
+      --ink: #14202b;
+      --muted: #5b6772;
+      --paper: #f5f1e9;
+      --card: #fffdf8;
+      --navy: #0a2638;
+      --navy-2: #123c50;
+      --teal: #0f7c75;
+      --teal-soft: #dff1ed;
+      --gold: #c78b2a;
+      --gold-soft: #f7ead1;
+      --coral: #bd5b49;
+      --coral-soft: #f8e2dc;
+      --blue: #386f9a;
+      --blue-soft: #e2edf6;
+      --line: #d8d2c7;
+      --white: #ffffff;
+      --shadow: 0 16px 40px rgba(28, 42, 53, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 85% 4%, rgba(199, 139, 42, 0.13), transparent 24rem),
+        var(--paper);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--teal); }
+    button { font: inherit; }
+    .shell { width: min(1180px, calc(100% - 36px)); margin: 0 auto; }
+
+    .hero {
+      color: var(--white);
+      background:
+        linear-gradient(118deg, rgba(10, 38, 56, 0.98), rgba(18, 60, 80, 0.96)),
+        var(--navy);
+      border-bottom: 5px solid var(--gold);
+      padding: 58px 0 48px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 18px;
+      color: #c8e4e0;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    h1 {
+      max-width: 900px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.5rem, 5.7vw, 5rem);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 0.98;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.75fr) minmax(280px, 0.75fr);
+      gap: 48px;
+      align-items: end;
+    }
+
+    .hero-copy {
+      max-width: 760px;
+      margin: 25px 0 0;
+      color: #dce8ed;
+      font-size: 1.08rem;
+    }
+
+    .decision {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 22px;
+      backdrop-filter: blur(10px);
+    }
+
+    .decision small {
+      display: block;
+      color: #b9d5dd;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .decision strong {
+      display: block;
+      margin: 8px 0 10px;
+      color: #fff4d9;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.58rem;
+      font-weight: 500;
+      line-height: 1.15;
+    }
+
+    .decision p { margin: 0; color: #dce8ed; font-size: 0.92rem; }
+    .date { margin-top: 20px; color: #9fb9c4; font-size: 0.8rem; }
+
+    .tabs-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(245, 241, 233, 0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 12px 0;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      flex: 0 0 auto;
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 16px;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 750;
+    }
+
+    .tab[aria-selected="true"] { color: var(--white); background: var(--navy); }
+    main { padding: 34px 0 70px; }
+    .panel[hidden] { display: none; }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 34px;
+      margin: 8px 0 24px;
+      align-items: end;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 3.35rem);
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      line-height: 1;
+    }
+
+    .section-head p { margin: 0; color: var(--muted); font-size: 1.02rem; }
+    .kicker { color: var(--teal); font-size: 0.74rem; font-weight: 850; letter-spacing: 0.13em; text-transform: uppercase; }
+
+    .grid { display: grid; gap: 18px; }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .card {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      padding: 23px;
+    }
+
+    .card h3 { margin: 8px 0 10px; font-size: 1.1rem; line-height: 1.25; }
+    .card p { margin: 0; color: var(--muted); }
+    .card .big {
+      display: block;
+      margin-top: 8px;
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.2rem;
+      line-height: 1;
+    }
+
+    .verdict-card { position: relative; overflow: hidden; }
+    .verdict-card::after {
+      content: "";
+      position: absolute;
+      right: -34px;
+      bottom: -40px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: var(--teal-soft);
+    }
+
+    .label {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 0.68rem;
+      font-weight: 850;
+      letter-spacing: 0.065em;
+      text-transform: uppercase;
+    }
+
+    .verified { color: #0b675f; background: var(--teal-soft); }
+    .modeled { color: #8b5b0d; background: var(--gold-soft); }
+    .inference { color: #8c3f31; background: var(--coral-soft); }
+    .secondary { color: #315f82; background: var(--blue-soft); }
+
+    .callout {
+      display: grid;
+      grid-template-columns: 7px 1fr;
+      gap: 20px;
+      margin: 20px 0;
+      border-radius: var(--radius);
+      background: var(--navy);
+      color: var(--white);
+      overflow: hidden;
+    }
+
+    .callout::before { content: ""; background: var(--gold); }
+    .callout-inner { padding: 24px 26px 25px 0; }
+    .callout h3 { margin: 0 0 8px; color: #fff4d9; font-family: Georgia, "Times New Roman", serif; font-size: 1.5rem; font-weight: 500; }
+    .callout p { margin: 0; color: #d8e6eb; }
+
+    .table-wrap {
+      margin: 18px 0 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    table { width: 100%; border-collapse: collapse; min-width: 820px; }
+    th, td { padding: 15px 17px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: #d9e8ec; background: var(--navy); font-size: 0.74rem; letter-spacing: 0.075em; text-transform: uppercase; }
+    td { font-size: 0.9rem; }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:nth-child(even) { background: rgba(226, 237, 246, 0.23); }
+    td strong { color: var(--navy); }
+    .win { color: var(--teal); font-weight: 800; }
+    .pressure { color: var(--coral); font-weight: 800; }
+
+    .market-stack { display: grid; gap: 12px; margin-top: 18px; }
+    .market-row {
+      display: grid;
+      grid-template-columns: 180px 1fr 110px;
+      gap: 15px;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+
+    .bar-track { height: 15px; overflow: hidden; border-radius: 999px; background: #e7e1d6; }
+    .bar { min-width: 6px; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--teal), #46aaa2); }
+    .bar.gold { background: linear-gradient(90deg, #b77616, #e4b75e); }
+    .bar.blue { background: linear-gradient(90deg, #356c96, #6ba1c8); }
+    .bar.coral { background: linear-gradient(90deg, #ad4f3f, #d98979); }
+    .market-row b { text-align: right; }
+
+    .architecture {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 16px;
+      align-items: stretch;
+      margin: 22px 0;
+    }
+
+    .product-box {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      padding: 24px;
+    }
+
+    .product-box h3 { margin: 5px 0 10px; font-size: 1.2rem; }
+    .product-box ul { margin: 12px 0 0; padding-left: 18px; color: var(--muted); }
+    .product-box li + li { margin-top: 6px; }
+    .shared {
+      display: grid;
+      place-items: center;
+      width: 170px;
+      border-radius: var(--radius);
+      color: var(--white);
+      background: var(--teal);
+      padding: 18px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 780;
+    }
+
+    .snapshot { border-top: 5px solid var(--blue); }
+    .snapshot.red { border-color: var(--coral); }
+    .snapshot.gold { border-color: var(--gold); }
+    .snapshot.teal { border-color: var(--teal); }
+    .snapshot ul { margin: 12px 0 0; padding-left: 18px; color: var(--muted); }
+    .snapshot li + li { margin-top: 7px; }
+
+    .quote {
+      margin: 16px 0 0;
+      border-left: 3px solid var(--gold);
+      padding: 1px 0 1px 15px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .partner-card { display: flex; flex-direction: column; }
+    .partner-card .score { margin-left: auto; color: var(--teal); font-weight: 850; }
+    .partner-card ul { margin: 12px 0 0; padding-left: 18px; color: var(--muted); }
+    .partner-card li + li { margin-top: 6px; }
+
+    .positioning {
+      margin: 20px 0;
+      border-radius: var(--radius);
+      color: var(--navy);
+      background: linear-gradient(115deg, var(--gold-soft), #fff9eb);
+      border: 1px solid #e8c98d;
+      padding: 26px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      line-height: 1.26;
+    }
+
+    .priority-list { counter-reset: priority; display: grid; gap: 11px; margin-top: 18px; }
+    .priority {
+      counter-increment: priority;
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 13px;
+      align-items: start;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+      padding: 15px;
+    }
+
+    .priority::before {
+      content: counter(priority);
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      color: var(--white);
+      background: var(--navy);
+      font-weight: 850;
+    }
+
+    .priority h4 { margin: 1px 0 4px; }
+    .priority p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+    .phase { position: relative; border-radius: 15px; background: var(--card); border: 1px solid var(--line); padding: 18px; }
+    .phase::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 5px; border-radius: 15px 15px 0 0; background: var(--teal); }
+    .phase:nth-child(2)::before { background: var(--blue); }
+    .phase:nth-child(3)::before { background: var(--gold); }
+    .phase:nth-child(4)::before { background: var(--coral); }
+    .phase small { color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; }
+    .phase h4 { margin: 8px 0; }
+    .phase p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+
+    .metric { display: grid; grid-template-columns: 68px 1fr; gap: 12px; align-items: center; }
+    .metric strong { color: var(--teal); font-family: Georgia, "Times New Roman", serif; font-size: 1.8rem; text-align: center; }
+    .metric p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+
+    .source-list { display: grid; gap: 12px; margin-top: 18px; }
+    .source {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 18px;
+      border-bottom: 1px solid var(--line);
+      padding: 0 0 14px;
+    }
+
+    .source:last-child { border-bottom: 0; }
+    .source p { margin: 4px 0 0; color: var(--muted); font-size: 0.86rem; }
+    .source a { font-weight: 750; }
+    .fine { color: var(--muted); font-size: 0.8rem; }
+    .mt { margin-top: 22px; }
+    .mb { margin-bottom: 22px; }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 26px 0 40px;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    @media (max-width: 930px) {
+      .hero-grid, .section-head, .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr 1fr; }
+      .hero-grid { align-items: start; }
+      .section-head { grid-template-columns: 1fr; }
+      .architecture { grid-template-columns: 1fr; }
+      .shared { width: auto; }
+      .timeline { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .shell { width: min(100% - 24px, 1180px); }
+      .hero { padding: 42px 0 34px; }
+      .hero-grid, .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .market-row { grid-template-columns: 1fr; gap: 5px; }
+      .market-row b { text-align: left; }
+      .timeline { grid-template-columns: 1fr; }
+      .source { grid-template-columns: 1fr; gap: 6px; }
+    }
+
+    @media print {
+      .tabs-wrap { display: none; }
+      .panel[hidden] { display: block; }
+      .panel { break-before: page; }
+      .panel:first-child { break-before: auto; }
+      .card, .table-wrap { box-shadow: none; }
+      body { background: white; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell hero-grid">
+      <div>
+        <p class="eyebrow">Trident vertical decision brief</p>
+        <h1>Choose the wedge, not just the largest market.</h1>
+        <p class="hero-copy">Agentic pentesting for service providers and cloud security for internal teams can share an engine, but they are different businesses. Cloud security has the larger TAM and ACV. The operator product has the better near-term path to differentiated product-market fit.</p>
+        <p class="date">Evidence current to July 14, 2026 · Public research + supplied strategy notes</p>
+      </div>
+      <aside class="decision">
+        <small>Recommended move</small>
+        <strong>Run a 90-day paid design-partner sprint around the TUI.</strong>
+        <p>Position it as an operator system for offensive-security firms. Keep the cloud platform separate, and use PR automation as its acquisition wedge—not as a third premium product.</p>
+      </aside>
+    </div>
+  </header>
+
+  <div class="tabs-wrap">
+    <nav class="shell tabs" aria-label="Brief sections" role="tablist">
+      <button class="tab" id="tab-overview" role="tab" aria-controls="overview" aria-selected="true">Overview</button>
+      <button class="tab" id="tab-competitors" role="tab" aria-controls="competitors" aria-selected="false">Competitors & partners</button>
+      <button class="tab" id="tab-guidance" role="tab" aria-controls="guidance" aria-selected="false">Guidance</button>
+      <button class="tab" id="tab-sources" role="tab" aria-controls="sources" aria-selected="false">Sources & confidence</button>
+    </nav>
+  </div>
+
+  <main class="shell">
+    <section class="panel" id="overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Executive answer</span>
+          <h2>The answers split cleanly.</h2>
+        </div>
+        <p>There is no single winner across all dimensions. The cloud business wins on ultimate scale. The provider product wins on speed to customer truth and fit with the existing TUI.</p>
+      </div>
+
+      <div class="grid grid-4">
+        <article class="card verdict-card">
+          <span class="label verified">Largest TAM</span>
+          <span class="big">Cloud</span>
+          <h3>Roughly 20–35× the adjacent offensive categories</h3>
+          <p>Broad 2025 cloud-security spend is estimated at $39.1B versus $1.9B for pentest services and $1.1B for automated security validation. Definitions overlap, so treat the ratio as directional.</p>
+        </article>
+        <article class="card verdict-card">
+          <span class="label modeled">Faster first sale</span>
+          <span class="big">TUI</span>
+          <h3>Boutique providers can pilot quickly</h3>
+          <p>A specialist firm can evaluate on live engagements in weeks. Large MSSP/OEM deals are a different motion and can take as long as enterprise cloud sales.</p>
+        </article>
+        <article class="card verdict-card">
+          <span class="label modeled">Larger mature ACV</span>
+          <span class="big">Cloud</span>
+          <h3>Enterprise platform contracts expand with footprint</h3>
+          <p>Public anchors put autonomous pentesting around $25K–$120K annually, while mature cloud-security contracts commonly reach six figures and can reach seven.</p>
+        </article>
+        <article class="card verdict-card">
+          <span class="label inference">Best near-term bet</span>
+          <span class="big">Operator</span>
+          <h3>Productize the existing TUI advantage</h3>
+          <p>It has a narrower ICP, a direct productivity ROI, and accessible design partners. It is the better learning loop—even though it is not the larger company on paper.</p>
+        </article>
+      </div>
+
+      <div class="callout">
+        <div class="callout-inner">
+          <h3>PR automation is a wedge, not a third company.</h3>
+          <p>GitHub prices code security at $30 per active committer per month and secret protection at $19. Comparable startup plans cluster in the low thousands to low tens of thousands annually. The premium boundary is the continuous code-to-cloud control plane: inventory, runtime context, prioritization, governance, remediation, and audit evidence.</p>
+        </div>
+      </div>
+
+      <div class="section-head mt">
+        <div>
+          <span class="kicker">Market math</span>
+          <h2>Big market, small beachhead.</h2>
+        </div>
+        <p>Headline TAM and reachable initial market are different. The provider strategy should be judged by how much of the services workflow Trident can monetize—not by the whole cybersecurity market.</p>
+      </div>
+
+      <div class="card">
+        <span class="label verified">2025 category estimates</span>
+        <div class="market-stack" aria-label="Directional market size comparison">
+          <div class="market-row">
+            <span>Cloud security</span>
+            <div class="bar-track"><div class="bar" style="width:100%"></div></div>
+            <b>$39.1B</b>
+          </div>
+          <div class="market-row">
+            <span>Pentest services</span>
+            <div class="bar-track"><div class="bar blue" style="width:4.9%"></div></div>
+            <b>$1.90B</b>
+          </div>
+          <div class="market-row">
+            <span>Automated validation</span>
+            <div class="bar-track"><div class="bar gold" style="width:2.8%"></div></div>
+            <b>$1.10B</b>
+          </div>
+          <div class="market-row">
+            <span>CREST provider SAM</span>
+            <div class="bar-track"><div class="bar coral" style="width:0.16%"></div></div>
+            <b>$13–61M</b>
+          </div>
+        </div>
+        <p class="fine mt"><strong>How the provider SAM was modeled:</strong> 506 CREST-listed security-testing suppliers × $25K–$120K annual platform pricing. This is a ceiling-style planning proxy for the accredited service-provider segment, not a forecast. The explicit CREST red-team subset is only 31 firms; non-CREST boutiques and internal enterprise red teams add upside.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Agentic operator product</th>
+              <th>Cloud security platform</th>
+              <th>PR automation</th>
+              <th>Readout</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Economic buyer</strong></td>
+              <td>Head of Offensive Security, practice owner, MSSP product leader</td>
+              <td>CISO, Head of Cloud Security, security engineering</td>
+              <td>CTO, VP Engineering, platform lead</td>
+              <td>Three different buying conversations</td>
+            </tr>
+            <tr>
+              <td><strong>Core pain</strong></td>
+              <td>Billable throughput, coverage, consistency, evidence, reporting margin</td>
+              <td>Continuous visibility, attack paths, prioritization, compliance, remediation</td>
+              <td>Fast feedback and fixes inside the developer workflow</td>
+              <td>Do not reuse one value proposition</td>
+            </tr>
+            <tr>
+              <td><strong>Planning ACV</strong></td>
+              <td>$25K–$60K boutique; $75K–$250K+ provider/OEM</td>
+              <td>$30K–$150K midmarket; $150K–$1M+ enterprise</td>
+              <td>$3K–$15K early-stage; higher only as a broader platform</td>
+              <td class="win">Cloud has the larger mature deal</td>
+            </tr>
+            <tr>
+              <td><strong>Planning sales cycle</strong></td>
+              <td>2–8 weeks pilot; 2–8 months annual/provider deal</td>
+              <td>2–6 months midmarket; 6–12+ months enterprise</td>
+              <td>Same day to 2 weeks self-serve; longer with procurement</td>
+              <td class="win">TUI is faster than cloud at the boutique wedge</td>
+            </tr>
+            <tr>
+              <td><strong>Recurring revenue</strong></td>
+              <td>Strong if tied to engagements, concurrency, retests, and client growth</td>
+              <td>Very strong: continuous monitoring and footprint expansion are structural</td>
+              <td>Recurring but low-dollar; exposed to startup churn and bundling</td>
+              <td class="win">Cloud is structurally strongest</td>
+            </tr>
+            <tr>
+              <td><strong>Competition</strong></td>
+              <td>Growing quickly; incumbents already court MSPs and practitioners</td>
+              <td>Extremely crowded and consolidating around large platforms</td>
+              <td>Highly bundled into GitHub, GitLab, Snyk, Semgrep, Aikido, and others</td>
+              <td class="pressure">None is truly blue ocean</td>
+            </tr>
+            <tr>
+              <td><strong>Strategic fit now</strong></td>
+              <td>High: uses the current TUI and agent engine directly</td>
+              <td>Medium: large product and trust surface still to build</td>
+              <td>High as a feature and acquisition surface</td>
+              <td class="win">Start with the operator wedge</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-head mt">
+        <div>
+          <span class="kicker">Company structure</span>
+          <h2>Two companies operationally; one core for now.</h2>
+        </div>
+        <p>The products can share infrastructure, but their buyers, proof, roadmap, sales motion, security posture, and channel incentives are different enough to require separate ownership and metrics.</p>
+      </div>
+
+      <div class="architecture">
+        <article class="product-box">
+          <span class="label inference">Business A</span>
+          <h3>Trident Operator</h3>
+          <p>Private, human-controlled offensive-security operating system for consultancies and red teams.</p>
+          <ul>
+            <li>Practice-lead sale and operator adoption</li>
+            <li>Base platform + engagement/concurrency usage</li>
+            <li>Multi-client, white-label, local/self-hosted</li>
+            <li>Revenue metric: partner throughput and retention</li>
+          </ul>
+        </article>
+        <div class="shared">Shared technical core<br><br>Scanner & exploitation engine<br>Evidence model<br>Findings graph<br>Remediation intelligence</div>
+        <article class="product-box">
+          <span class="label inference">Business B</span>
+          <h3>Trident Cloud</h3>
+          <p>Continuous code-to-cloud risk and remediation platform for internal security and engineering teams.</p>
+          <ul>
+            <li>Security-led enterprise sale and developer adoption</li>
+            <li>Pricing by account, workload, resource, or cloud spend</li>
+            <li>Agentless connectivity, governance, runtime context</li>
+            <li>PR automation acts as the low-friction entry point</li>
+          </ul>
+        </article>
+      </div>
+
+      <p class="fine"><strong>Structure recommendation:</strong> separate product names, roadmaps, P&amp;Ls, funnels, and success metrics immediately. Do not create two legal companies until both motions show repeatable demand or channel conflict becomes material. Useful split triggers: 10+ paying logos in each motion, less than 20% shared pipeline, less than 30% roadmap overlap for two quarters, or partner deals blocked by direct-market conflict.</p>
+    </section>
+
+    <section class="panel" id="competitors" role="tabpanel" aria-labelledby="tab-competitors" hidden>
+      <div class="section-head">
+        <div>
+          <span class="kicker">Competitive landscape</span>
+          <h2>The TUI is an interface, not the moat.</h2>
+        </div>
+        <p>Automated pentesting, MSP enablement, natural-language control, and open-source CLI agents already exist. The whitespace is a trusted operating layer for expert service delivery.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card snapshot teal">
+          <span class="label verified">Horizon3.ai</span>
+          <h3>NodeZero proves the channel</h3>
+          <p>Public materials show multi-tenant MSP licensing, white-label reporting, concurrency, and partner economics.</p>
+          <ul>
+            <li>5,200+ organizations</li>
+            <li>102% year-over-year ARR growth</li>
+            <li>94% gross dollar retention; 125% net-dollar retention reported</li>
+            <li>$25K–$42.5K annual packages for 500 assets on AWS</li>
+          </ul>
+        </article>
+        <article class="card snapshot gold">
+          <span class="label verified">Pentera</span>
+          <h3>Enterprise validation is already large</h3>
+          <p>Pentera crossed $100M ARR with 1,200+ enterprises and runs a channel-first partner program.</p>
+          <ul>
+            <li>One-day proof-of-value motion</li>
+            <li>Partner training, co-branding, deal protection</li>
+            <li>Natural-language offensive-security interface launched in 2026</li>
+            <li>Direct pressure on “TUI + agent” differentiation</li>
+          </ul>
+        </article>
+        <article class="card snapshot red">
+          <span class="label verified">Vonahi / vPenTest</span>
+          <h3>MSP margin is a proven message</h3>
+          <p>Vonahi explicitly packages automated pentesting for MSPs and documents recurring service and margin outcomes.</p>
+          <ul>
+            <li>Fast, repeatable network tests</li>
+            <li>Provider portal and reports</li>
+            <li>Case study claims 300–400% lower delivery cost</li>
+            <li>Raises the bar for turnkey provider workflows</li>
+          </ul>
+        </article>
+        <article class="card snapshot">
+          <span class="label verified">Strix & PentestGPT</span>
+          <h3>Open source compresses the interface moat</h3>
+          <p>Strix already offers an open-source, keyboard-first CLI with multi-agent orchestration. PentestGPT provides an open agentic framework.</p>
+          <ul>
+            <li>Low switching cost for experimentation</li>
+            <li>Fast community iteration</li>
+            <li>Build-versus-buy pressure for sophisticated firms</li>
+            <li>Enterprise trust and workflow depth remain open</li>
+          </ul>
+        </article>
+        <article class="card snapshot">
+          <span class="label verified">NetSPI, Cobalt, Synack</span>
+          <h3>PTaaS platforms combine people and software</h3>
+          <p>Large service providers increasingly own their delivery platforms and are adding agentic capabilities.</p>
+          <ul>
+            <li>Strong reporting and customer portals</li>
+            <li>Human validation remains central</li>
+            <li>Likely competitors or build-own accounts</li>
+            <li>Poor first design partners unless the product fills a clear gap</li>
+          </ul>
+        </article>
+        <article class="card snapshot">
+          <span class="label inference">Trident opening</span>
+          <h3>Operator-native OEM layer</h3>
+          <p>Serve firms that want their own methodology, brand, people, and customer relationship—but do not want to build a full PTaaS platform.</p>
+          <ul>
+            <li>Private execution and firm-specific playbooks</li>
+            <li>Human approval, evidence, replay, and audit</li>
+            <li>Multi-client engagement operations</li>
+            <li>Partner-safe economics and no channel conflict</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="callout mt">
+        <div class="callout-inner">
+          <h3>The demand signal favors augmentation over autonomy.</h3>
+          <p>In CREST research across 62 cybersecurity providers, 69% reported using AI in pentesting and 76% had increased usage, but only 9% used autonomous agent-based testing. Reporting, reconnaissance, enumeration, and analysis were the common applications. That argues for a controlled copilot that preserves expert judgment.</p>
+        </div>
+      </div>
+
+      <div class="section-head mt">
+        <div>
+          <span class="kicker">Design partners</span>
+          <h2>Workstreet and CYBERWELL test different hypotheses.</h2>
+        </div>
+        <p>They are both plausible, but neither should be the only design input. The strongest first cohort also includes smaller independent consultancies with an immediate utilization problem and faster buying motion.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card partner-card">
+          <div><span class="label verified">Workstreet</span><span class="score">Volume fit: high</span></div>
+          <h3>Best for distribution and repeatable delivery</h3>
+          <p>Workstreet positions itself as a modern cybersecurity team, claims 2,000+ customers, and includes pentesting within broader startup security and compliance programs.</p>
+          <ul>
+            <li><strong>Validates:</strong> speed, reporting, retesting, compliance packaging, white-label scale</li>
+            <li><strong>Risk:</strong> biases the roadmap toward standardized compliance tests rather than deep adversary tradecraft</li>
+            <li><strong>Entry:</strong> 3–5 operators, two live web/cloud engagements, 60–90 days</li>
+          </ul>
+        </article>
+        <article class="card partner-card">
+          <div><span class="label verified">CYBERWELL</span><span class="score">Spec fit: high</span></div>
+          <h3>Best for enterprise red-team workflow truth</h3>
+          <p>CYBERWELL has a named offensive-security practice and performs tailored red-team work across technology, cloud, people, and physical attack paths.</p>
+          <ul>
+            <li><strong>Validates:</strong> engagement isolation, self-hosting, RBAC, evidence chain, approval gates, complex TTPs</li>
+            <li><strong>Risk:</strong> longer corporate cycle, heavier customization, existing internal platform investments</li>
+            <li><strong>Entry:</strong> bounded co-development pilot with reusable IP terms</li>
+          </ul>
+        </article>
+        <article class="card partner-card">
+          <div><span class="label inference">Best first ICP</span><span class="score">Cycle fit: high</span></div>
+          <h3>Independent offensive-security consultancy</h3>
+          <p>Target a 10–99-person firm with 5–30 billable operators, repeat clients, app/network/cloud work, and no proprietary PTaaS platform.</p>
+          <ul>
+            <li>Visible engagement backlog or hiring constraint</li>
+            <li>Manual recon, evidence capture, and reporting burden</li>
+            <li>Willing to measure hours, coverage, quality, and margin</li>
+            <li>Enough volume to standardize—but not enough engineering to build internally</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Candidate</th>
+              <th>What they prove</th>
+              <th>Likely buyer</th>
+              <th>Primary landmine</th>
+              <th>Recommendation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Workstreet</strong></td>
+              <td>High-volume startup and compliance delivery; channel packaging</td>
+              <td>VP Security Services / CTO / Alliances</td>
+              <td>Optimizing for compliance-grade speed only</td>
+              <td class="win">Pilot as volume partner</td>
+            </tr>
+            <tr>
+              <td><strong>CYBERWELL</strong></td>
+              <td>Complex red-team controls and enterprise trust</td>
+              <td>VP Offensive Security / proactive defense lead</td>
+              <td>Custom work and IP ownership</td>
+              <td class="win">Use as spec partner</td>
+            </tr>
+            <tr>
+              <td><strong>10–99 person boutique</strong></td>
+              <td>Daily operator usefulness and founder-led buying</td>
+              <td>Founder / practice lead</td>
+              <td>Budget ceiling and build-it-yourself instinct</td>
+              <td class="win">Start here first</td>
+            </tr>
+            <tr>
+              <td><strong>Generic MSP</strong></td>
+              <td>Potential downstream distribution</td>
+              <td>Security practice owner</td>
+              <td>No offensive operators; needs turnkey delivery</td>
+              <td class="pressure">Later channel, not core ICP</td>
+            </tr>
+            <tr>
+              <td><strong>Large PTaaS platform</strong></td>
+              <td>Enterprise workflow edge cases</td>
+              <td>Product / delivery leadership</td>
+              <td>Competitive or already building internally</td>
+              <td class="pressure">Avoid as first partner</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="guidance" role="tabpanel" aria-labelledby="tab-guidance" hidden>
+      <div class="section-head">
+        <div>
+          <span class="kicker">Positioning</span>
+          <h2>Sell leverage to experts.</h2>
+        </div>
+        <p>Service firms do not want to hear that their people will be replaced or that their customers will be sold around them. The offer should make their expertise more scalable and more defensible.</p>
+      </div>
+
+      <div class="positioning">“Trident gives every offensive-security operator a private, auditable cockpit that codifies your methodology, accelerates execution and evidence capture, and exports your branded deliverables—while your team keeps judgment, customer ownership, and final sign-off.”</div>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <span class="label inference">Say</span>
+          <h3>More billable outcomes per expert</h3>
+          <p>Lead with throughput, coverage, evidence quality, time-to-report, retest speed, and gross-margin lift. Make the human operator and the firm's methodology the hero.</p>
+        </article>
+        <article class="card">
+          <span class="label inference">Do not say</span>
+          <h3>“Autonomous pentests replace your team”</h3>
+          <p>It creates channel conflict, triggers trust concerns, and overclaims what current systems can safely deliver across custom business logic and complex red-team engagements.</p>
+        </article>
+      </div>
+
+      <div class="section-head mt">
+        <div>
+          <span class="kicker">Product spec</span>
+          <h2>Build the operating system around the TUI.</h2>
+        </div>
+        <p>The moat is not terminal rendering. It is the combination of controlled execution, firm-specific workflow, trustworthy evidence, multi-client operations, and accumulated delivery data.</p>
+      </div>
+
+      <div class="priority-list">
+        <div class="priority">
+          <div>
+            <h4>Rules of engagement and safety controls</h4>
+            <p>Target allowlists, explicit scope, approval gates, rate limits, kill switch, operator identity, and immutable action logs.</p>
+          </div>
+        </div>
+        <div class="priority">
+          <div>
+            <h4>Evidence, replay, and human sign-off</h4>
+            <p>Source-linked findings, reproducible steps, artifacts, confidence, proof of exploitability, retest history, and final expert validation.</p>
+          </div>
+        </div>
+        <div class="priority">
+          <div>
+            <h4>Multi-client engagement operations</h4>
+            <p>Strict tenant isolation, concurrent engagements, reusable templates, client economics, branded exports, and reviewer workflows.</p>
+          </div>
+        </div>
+        <div class="priority">
+          <div>
+            <h4>Private deployment and firm-specific methodology</h4>
+            <p>Self-hosted or customer-controlled execution, bring-your-own-model options, plugin SDK, custom playbooks, and firm-owned knowledge.</p>
+          </div>
+        </div>
+        <div class="priority">
+          <div>
+            <h4>Toolchain and delivery integrations</h4>
+            <p>Burp, Nuclei, Metasploit/Kali tools, cloud CLIs, Jira, PSA systems, report platforms, SIEM, and remediation handoff.</p>
+          </div>
+        </div>
+        <div class="priority">
+          <div>
+            <h4>Provider ROI telemetry</h4>
+            <p>Hours saved, validated findings per operator-hour, coverage, time-to-report, retest speed, utilization, gross margin, and end-client expansion.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head mt">
+        <div>
+          <span class="kicker">Commercial model</span>
+          <h2>Price with partner throughput.</h2>
+        </div>
+        <p>Pure seat pricing penalizes the buyer for compressing labor, while pure per-test pricing can cap recurring value. A hybrid model aligns Trident with provider growth.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="label modeled">Paid pilot</span>
+          <span class="big">$5–15K</span>
+          <h3>60–90 days</h3>
+          <p>3–5 operators, two to five live engagements, weekly workflow sessions, baseline and endline measurement. Credit the fee toward annual conversion.</p>
+        </article>
+        <article class="card">
+          <span class="label modeled">Team platform</span>
+          <span class="big">$25–60K</span>
+          <h3>Annual base + capacity</h3>
+          <p>Core controls, operator access, engagement credits or concurrency, reporting, and standard integrations.</p>
+        </article>
+        <article class="card">
+          <span class="label modeled">Provider / OEM</span>
+          <span class="big">$75–250K+</span>
+          <h3>Enterprise and channel</h3>
+          <p>Self-hosting, SSO/RBAC, advanced audit, API/SDK, white label, premium support, custom integrations, and larger capacity.</p>
+        </article>
+      </div>
+
+      <div class="callout mt">
+        <div class="callout-inner">
+          <h3>Make a partner-safe promise explicit.</h3>
+          <p>No poaching, client ownership stays with the provider, strict data isolation, optional white label, deal protection, and no direct-service undercutting. If Trident also sells direct pentests, keep that motion commercially and visibly separate or the best firms will not help build the product.</p>
+        </div>
+      </div>
+
+      <div class="section-head mt">
+        <div>
+          <span class="kicker">90-day test</span>
+          <h2>Earn the right to double down.</h2>
+        </div>
+        <p>Allocate roughly 70% of product/GTM focus to the operator test, 20% to cloud-platform lighthouse customers, and 10% to PR-led acquisition experiments. Do not run two full GTMs during the test.</p>
+      </div>
+
+      <div class="timeline">
+        <article class="phase">
+          <small>Weeks 1–2</small>
+          <h4>Qualify the pain</h4>
+          <p>Interview 15 practice leaders and operators. Recruit 3 boutiques, Workstreet as a volume hypothesis, and one deep-workflow partner such as CYBERWELL.</p>
+        </article>
+        <article class="phase">
+          <small>Weeks 3–5</small>
+          <h4>Baseline live work</h4>
+          <p>Measure current engagement hours, coverage, report time, rework, gross margin, and end-client constraints before introducing Trident.</p>
+        </article>
+        <article class="phase">
+          <small>Weeks 6–10</small>
+          <h4>Run paid pilots</h4>
+          <p>Use Trident on at least ten authorized engagements. Build only requirements repeated across three or more partners.</p>
+        </article>
+        <article class="phase">
+          <small>Weeks 11–13</small>
+          <h4>Convert or stop</h4>
+          <p>Convert at least three firms to annual contracts, document measured ROI, and choose whether to scale the provider business.</p>
+        </article>
+      </div>
+
+      <div class="grid grid-4 mt">
+        <article class="card metric"><strong>30%+</strong><p>Reduction in operator hours per comparable engagement</p></article>
+        <article class="card metric"><strong>0</strong><p>Scope breaches or unapproved destructive actions</p></article>
+        <article class="card metric"><strong>3+</strong><p>Annual conversions at $25K+ ARR</p></article>
+        <article class="card metric"><strong>2+</strong><p>Partners expanding usage to more operators or end clients</p></article>
+      </div>
+
+      <div class="callout mt">
+        <div class="callout-inner">
+          <h3>Decision rule</h3>
+          <p>If the product does not produce at least 30% measured delivery improvement and three $25K+ annual commitments, keep the TUI as Trident's internal advantage rather than forcing a provider business. If it does, make Trident Operator the primary GTM wedge while the cloud platform matures behind separate positioning.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
+      <div class="section-head">
+        <div>
+          <span class="kicker">Evidence posture</span>
+          <h2>Strong directional answer; customer economics remain unproven.</h2>
+        </div>
+        <p>The brief combines supplied product context with current public company, pricing, market, and association evidence. ACV and cycle ranges labeled “modeled” are operating assumptions, not vendor-disclosed averages.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="label verified">Used</span>
+          <h3>Public primary evidence</h3>
+          <p>Official company pages, marketplaces, investor materials, partner programs, industry associations, government research, and public pricing.</p>
+        </article>
+        <article class="card">
+          <span class="label secondary">Used selectively</span>
+          <h3>Market and procurement benchmarks</h3>
+          <p>Analyst market estimates and anonymized procurement data. These are useful for order-of-magnitude comparison, not precise forecasting.</p>
+        </article>
+        <article class="card">
+          <span class="label inference">Missing</span>
+          <h3>Customer and internal truth</h3>
+          <p>No CRM pipeline, contracts, product telemetry, partner interviews, gross-margin data, or win/loss evidence was available. The 90-day test is designed to close that gap.</p>
+        </article>
+      </div>
+
+      <div class="source-list">
+        <div class="source">
+          <div><span class="label verified">Market</span></div>
+          <div><a href="https://www.grandviewresearch.com/industry-analysis/cloud-security-market">Grand View Research — Cloud Security Market</a><p>Supports the directional 2025 cloud-security estimate of $39.1B. Market definitions are broad and should not be treated as Trident's obtainable TAM.</p></div>
+        </div>
+        <div class="source">
+          <div><span class="label verified">Market</span></div>
+          <div><a href="https://store.frost.com/automated-security-validation-asv-market-global-2025-2030.html">Frost &amp; Sullivan — Automated Security Validation</a><p>Supports the $1.10B 2025 estimate and growth of continuous security validation.</p></div>
+        </div>
+        <div class="source">
+          <div><span class="label verified">Market</span></div>
+          <div><a href="https://www.grandviewresearch.com/horizon/statistics/cybersecurity-services-market/professional-services/penetration-testing/global">Grand View Research — Penetration Testing Services</a><p>Supports the $1.904B 2025 service-spend estimate.</p></div>
+        </div>
+        <div class="source">
+          <div><span class="label verified">Association</span></div>
+          <div><a href="https://www.crest-approved.org/about-us/who-is-crest/">CREST — global membership</a> · <a href="https://marketplace.crest.org/suppliers/?_categories=security-testing">Security-testing suppliers</a> · <a href="https://marketplace.crest.org/suppliers/?_categories=red-teaming">Red-team suppliers</a><p>Supports 500+ accredited member companies and the documented provider beachhead. Marketplace counts are a snapshot and undercount non-accredited boutiques.</p></div>
+        </div>
+        <div class="source">
+          <div><span class="label verified">Research</span></div>
+          <div><a href="https://www.crest-approved.org/crest-research-how-ai-is-changing-penetration-testing/">CREST — How AI Is Changing Penetration Testing</a><p>Supports strong augmentation adoption and limited current use of fully autonomous agents among service providers.</p></div>
+        </div>
+        <div class="source">
+          <div><span class="label verified">Pricing</span></div>
+          <div><a href="https://aws.amazon.com/marketplace/pp/prodview-l4tou5vhpvarm">AWS Marketplace — Horizon3.ai NodeZero</a><p>Supports annual pricing anchors of $25K, $32.5K, and $42.5K for 500-asset packages.</p></div>
+        </div>
+        <div class="source">
+          <div><span class="label verified">Traction</span></div>
+          <div><a href="https://horizon3.ai/news/press-release/horizon3-arr-growth-nodezero/">Horizon3.ai — FY2026 results</a> · <a href="https://horizon3.ai/partners/mssp-msp/">MSSP/MSP program</a><p>Supports provider-channel demand, recurring economics, customer count, retention, and partner workflow claims.</p></div>
+        </div>
+        <div class="source">
+          <div><span class="label verified">Traction</span></div>
+          <div><a href="https://pentera.io/press-release/pentera-100m-arr-adversarial-exposure-validation-leader/">Pentera — $100M ARR</a> · <a href="https://pentera.io/press-release/pentera-launches-global-partner-program-to-accelerate-growing-channel/">Partner program</a> · <a href="https://pentera.io/press-release/pentera-introduces-adversarial-ai-agent-for-offensive-security-practitioners/">Pentera Peer</a><p>Supports category scale, partner-channel maturity, and competitive pressure on natural-language operator interfaces.</p></div>
+        </div>
+        <div class="source">
+          <div><span class="label verified">Channel</span></div>
+          <div><a href="https://www.vonahi.io/resources/case-studies">Vonahi case studies</a> · <a href="https://www.vonahi.io/resources/case-studies/avtek-solutions">AvTek Solutions</a><p>Supports provider margin, recurring-service, and lower delivery-cost claims. These are vendor-published customer stories.</p></div>
+        </div>
+        <div class="source">
+          <div><span class="label verified">Open source</span></div>
+          <div><a href="https://github.com/usestrix/strix">Strix on GitHub</a> · <a href="https://github.com/greydgl/pentestgpt">PentestGPT on GitHub</a><p>Supports the conclusion that a CLI/TUI and agent scaffold alone are readily copied.</p></div>
+        </div>
+        <div class="source">
+          <div><span class="label verified">Partner</span></div>
+          <div><a href="https://www.workstreet.com/">Workstreet</a> · <a href="https://www.workstreet.com/services/penetration-testing">Pentesting service</a><p>Supports Workstreet's broader security/compliance positioning, 2,000+ customer claim, and fit as a volume/channel hypothesis.</p></div>
+        </div>
+        <div class="source">
+          <div><span class="label verified">Partner</span></div>
+          <div><a href="https://cyberwellsolutions.com/what-we-do/red-team-assessments/">CYBERWELL red-team assessments</a> · <a href="https://blog.cyberwellsolutions.com/our-authors/">Offensive-security leadership</a><p>Supports CYBERWELL's fit as a deep workflow and enterprise-control design partner. “Cyberwell” is interpreted as CYBERWELL Solutions, not the unrelated CyberWell nonprofit.</p></div>
+        </div>
+        <div class="source">
+          <div><span class="label verified">Cloud</span></div>
+          <div><a href="https://blog.google/company-news/inside-google/company-announcements/google-agreement-acquire-wiz/">Google — $32B Wiz agreement</a> · <a href="https://cloud.google.com/blog/products/identity-security/google-completes-acquisition-of-wiz">Acquisition completion</a><p>Supports the scale and strategic importance of code-to-cloud security, as well as the competitive intensity of the category.</p></div>
+        </div>
+        <div class="source">
+          <div><span class="label verified">Pricing</span></div>
+          <div><a href="https://github.com/resources/insights/evolving-github-advanced-security">GitHub Advanced Security pricing</a> · <a href="https://www.aikido.dev/pricing">Aikido pricing</a> · <a href="https://snyk.io/plans/">Snyk plans</a><p>Supports the lower-ACV, highly bundled nature of standalone PR security automation for early-stage teams.</p></div>
+        </div>
+        <div class="source">
+          <div><span class="label secondary">Benchmark</span></div>
+          <div><a href="https://www.vendr.com/marketplace/wiz">Vendr — Wiz pricing</a> · <a href="https://www.vertice.one/insights/procurement-cycle-time-contract-value">Vertice — procurement cycle by contract value</a><p>Supports directional six-figure cloud ACV and the relationship between contract size and cycle length. These are anonymized procurement benchmarks, not Trident results.</p></div>
+        </div>
+        <div class="source">
+          <div><span class="label verified">MSP scope</span></div>
+          <div><a href="https://assets.publishing.service.gov.uk/media/691331835dec0071ce496374/Research_on_the_managed_service_providers_market_2025.pdf">UK government — 2025 MSP market study</a> · <a href="https://www.pax8.com/en-eu/news-post/pax8-wraps-up-2025-a-year-of-bold-moves-big-wins-and-agentic-innovation-in-emea/">Pax8 — 47,000 partner ecosystem</a><p>Supports the large generic MSP adjacency, while also underscoring that only a subset has real offensive-security capability.</p></div>
+        </div>
+      </div>
+
+      <div class="callout mt">
+        <div class="callout-inner">
+          <h3>What would materially improve confidence</h3>
+          <p>Five provider interviews with workflow time studies; three paid pilots; current Trident usage telemetry; cloud-pipeline conversion and cycle data; a cost-to-serve model for agent runs; and willingness-to-pay tests across boutique, national consultancy, and MSSP segments.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell">Prepared as a strategic decision aid. Market estimates and vendor claims are attributed to their public sources; modeled ranges are planning assumptions and should be replaced with Trident's observed pipeline and pilot data.</div>
+  </footer>
+
+  <script>
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+    function activateTab(tab) {
+      tabs.forEach((item) => item.setAttribute('aria-selected', String(item === tab)));
+      panels.forEach((panel) => { panel.hidden = panel.id !== tab.getAttribute('aria-controls'); });
+      history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
+      window.scrollTo({ top: document.querySelector('.tabs-wrap').offsetTop, behavior: 'smooth' });
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        const delta = event.key === 'ArrowRight' ? 1 : -1;
+        const next = tabs[(index + delta + tabs.length) % tabs.length];
+        next.focus();
+        activateTab(next);
+      });
+    });
+
+    const requested = location.hash.slice(1);
+    const initial = tabs.find((tab) => tab.getAttribute('aria-controls') === requested);
+    if (initial) {
+      tabs.forEach((item) => item.setAttribute('aria-selected', String(item === initial)));
+      panels.forEach((panel) => { panel.hidden = panel.id !== requested; });
+    }
+  </script>
+</body>
+</html>
